@@ -61,11 +61,16 @@ export class Game {
     restart = (): void => {
         this.isOver = false;
         this.score = 0;
+        this.setScore();
         this.accumulator = 0;
 
         this.snake.reset();
         this.board.reset();
         this.start();
+    }
+
+    private setScore(){
+        document.getElementById("score-value")!.textContent = String(this.score);
     }
 
     private loop(): void {
@@ -101,7 +106,7 @@ export class Game {
         });
     }
 
-    update(deltaMs: number) {
+    private update(deltaMs: number) {
         const stepMs = 1000 / this.speed;
         this.accumulator += Math.min(deltaMs, stepMs);
 
@@ -127,6 +132,7 @@ export class Game {
             if (!ateFood)this.board.fields[tail!.y][tail!.x] = CellType.Empty;
             else {     
                 this.score++;
+                this.setScore();
                 this.snake.body.unshift({x:tail!.x, y:tail!.y})
                 this.spawnFood();
             }
