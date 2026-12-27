@@ -1,0 +1,35 @@
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    position: relative;
+}
+
+#game-canvas{
+    width: 600px;
+    height: 400px;
+}
+
+#game-overlay{
+    width: 600px;
+    height: 400px;
+    background-color: rgb(0, 0, 0, 0.6);
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button{
+    height: 50px;
+    width: 100px;
+    border-radius: 15px 15px;
+    border: 2px solid brown;
+    box-shadow: none;
+}
